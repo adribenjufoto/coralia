@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coralia</title>
+<meta name="description" content="Coralia: aprende idiomas a varias voces. Alemán, inglés y francés comparados: palabras, frases, verbos, diálogos y juegos.">
+<meta name="theme-color" content="#FF5A3C">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Coralia">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='47' cy='50' r='31' fill='%23FFC233'/%3E%3Ccircle cx='75' cy='50' r='31' fill='%2317172B' fill-opacity='.9'/%3E%3Ccircle cx='61' cy='74' r='31' fill='%23FF5A3C' fill-opacity='.92'/%3E%3Cpath d='M36 92 L22 112 L50 101 Z' fill='%23FF5A3C'/%3E%3Ccircle cx='61' cy='58' r='7' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Noto+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#/" aria-label="Inicio">
+    <svg class="simbolo" viewBox="0 0 120 120" aria-hidden="true"><circle cx="47" cy="50" r="31" fill="#FFC233"/><circle cx="75" cy="50" r="31" fill="var(--sym2)" fill-opacity=".9"/><circle cx="61" cy="74" r="31" fill="#FF5A3C" fill-opacity=".92"/><path d="M36 92 L22 112 L50 101 Z" fill="#FF5A3C"/><circle cx="61" cy="58" r="7" fill="#fff"/></svg>
+    <span class="nombre">coralia</span>
+  </a>
+  <nav class="migas" id="migas" aria-label="Dónde estás"></nav>
+  <div class="espacio"></div>
+  <div class="idiomas" id="idiomas" aria-label="Idiomas que entrenas"></div>
+  <div class="pill" id="pill-racha" title="Días seguidos estudiando">🔥 <span id="racha-n">0</span></div>
+  <div class="pill" id="pill-min" title="Minutos de hoy">⏱️ <span id="min-hoy">0</span> min</div>
+  <button class="icon-btn" id="btn-tema" aria-label="Cambiar entre claro y oscuro"></button>
+</header>
+<main id="app" tabindex="-1"></main>
+
+<script>window.CI_PRUEBA = true;</script>
+<script src="js/core.js"></script>
+<script src="js/conjugar.js"></script>
+<script src="js/vistas.js"></script>
+<script src="js/vistas2.js"></script>
+<script src="js/juegos.js"></script>
+<script src="js/juegos2.js"></script>
+<script src="js/sesion.js"></script>
+<script src="js/dialogos.js"></script>
+<script src="js/prueba.js"></script>
+<script>Cuatro.arrancar();</script>
+</body>
+</html>
