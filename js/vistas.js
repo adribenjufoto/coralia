@@ -5,18 +5,18 @@
 
   // ---------- secciones de la pantalla de inicio ----------
   C.SECCIONES = [
-    { id: "vocab", em: "🗂️", nombre: "Vocabulario", c: "var(--s-vocab)", size: "lg", desc: "Miles de palabras por temas" },
-    { id: "frases", em: "💬", nombre: "Frases del día a día", c: "var(--s-frases)", ink: "#3A2600", size: "lg", desc: "Con tú y con usted" },
-    { id: "verbos", em: "🏃", nombre: "Verbos", c: "var(--s-verbos)", size: "lg", desc: "Conjugados en todo" },
-    { id: "conectores", em: "🔗", nombre: "Conectores", c: "var(--s-conect)", desc: "pero, sin embargo…" },
-    { id: "adjetivos", em: "🎨", nombre: "Adjetivos", c: "var(--s-adj)", desc: "Cómo es todo" },
-    { id: "pronombres", em: "👉", nombre: "Pronombres", c: "var(--s-pron)", desc: "yo, me, mi…" },
-    { id: "gramatica", em: "🧩", nombre: "Gramática", c: "var(--s-gram)", desc: "Comparada en 4 idiomas" },
-    { id: "dialogos", em: "🗨️", nombre: "Diálogos", c: "#0E7490", desc: "Conversaciones reales" },
-    { id: "juegos", em: "🎮", nombre: "Juegos", c: "var(--s-juegos)", size: "lg", desc: "Aprende moviendo cosas" },
-    { id: "repaso", em: "🔁", nombre: "Tarjetas de repaso", c: "#0F766E", desc: "Lo que toca hoy" },
-    { id: "ciencia", em: "🧠", nombre: "Cómo aprendes", c: "var(--s-ciencia)", size: "sm", desc: "Los métodos" },
-    { id: "progreso", em: "📈", nombre: "Tu progreso", c: "#64748B", size: "sm", desc: "Racha y temas" }
+    { id: "vocab", tag: "Palabras", em: "🗂️", nombre: "Vocabulario", c: "var(--s-vocab)", size: "lg", desc: "Miles de palabras por temas" },
+    { id: "frases", tag: "Para hablar", em: "💬", nombre: "Frases del día a día", c: "var(--s-frases)", ink: "#3A2600", size: "lg", desc: "Con tú y con usted" },
+    { id: "verbos", tag: "Acciones", em: "🏃", nombre: "Verbos", c: "var(--s-verbos)", size: "lg", desc: "Conjugados en todo" },
+    { id: "conectores", tag: "Para unir ideas", em: "🔗", nombre: "Conectores", c: "var(--s-conect)", desc: "pero, sin embargo…" },
+    { id: "adjetivos", tag: "Para describir", em: "🎨", nombre: "Adjetivos", c: "var(--s-adj)", desc: "Cómo es todo" },
+    { id: "pronombres", tag: "Lo básico", em: "👉", nombre: "Pronombres", c: "var(--s-pron)", desc: "yo, me, mi…" },
+    { id: "gramatica", tag: "Cómo funciona", em: "🧩", nombre: "Gramática", c: "var(--s-gram)", desc: "Comparada en 4 idiomas" },
+    { id: "dialogos", tag: "Escucha y lee", em: "🗨️", nombre: "Diálogos", c: "#0E7490", desc: "Conversaciones reales" },
+    { id: "juegos", tag: "Practica jugando", em: "🎮", nombre: "Juegos", c: "var(--s-juegos)", size: "lg", desc: "Aprende moviendo cosas" },
+    { id: "repaso", tag: "Para que no se olvide", em: "🔁", nombre: "Tarjetas de repaso", c: "#0F766E", desc: "Lo que toca hoy" },
+    { id: "ciencia", tag: "El método", em: "🧠", nombre: "Cómo aprendes", c: "var(--s-ciencia)", size: "sm", desc: "Los métodos" },
+    { id: "progreso", tag: "Tu camino", em: "📈", nombre: "Tu progreso", c: "#64748B", size: "sm", desc: "Racha y temas" }
   ];
 
   C.burbuja = ({ em, nombre, c, ink, size, href, onclick, ct, meter, i = 0 }) => {
@@ -26,6 +26,56 @@
       meter != null ? h("span", { class: "meter", title: Math.round(meter * 100) + "% aprendido" }, h("i", { style: { width: Math.round(meter * 100) + "%" } })) : null);
     return b;
   };
+
+  // ---------- MENÚ DE TARJETAS (inicio) ----------
+  function menuTarjetas(pend) {
+    const S = C.SECCIONES, n = S.length;
+    const guardado = Math.min(n - 1, Math.max(0, Number(sessionStorage.getItem("menu-i")) || 0));
+    const cuenta = h("span", { class: "mt-cuenta" }, (guardado + 1) + "/" + n);
+    const pista = h("div", { class: "mt-pista" });
+    const tarjetas = S.map((sc, i) => {
+      const pie = sc.id === "repaso" ? (pend ? pend + " por repasar hoy" : "Nada pendiente hoy") : sc.desc;
+      return h("a", { class: "mt-tarjeta", href: "#/" + sc.id, style: `--c:${sc.c};--ink:${sc.ink || "#fff"}`,
+          onclick: e => { if (i !== actual) { e.preventDefault(); ir(i); } else sessionStorage.setItem("menu-i", i); } },
+        h("span", { class: "mt-tag" }, sc.tag || ""),
+        h("span", { class: "mt-nombre" }, sc.nombre),
+        h("span", { class: "mt-dibujo", "aria-hidden": "true" }, h("span", null, sc.em)),
+        h("span", { class: "mt-pie" }, h("span", null, pie), h("span", { class: "mt-entrar", "aria-hidden": "true" }, "→")));
+    });
+    pista.append(...tarjetas);
+    const puntos = h("div", { class: "mt-puntos" }, S.map((sc, i) => h("button", { "aria-label": sc.nombre, style: `--c:${sc.c}`, onclick: () => ir(i) })));
+    let actual = guardado, raf = 0;
+    const centroDe = t => t.offsetLeft + t.offsetWidth / 2;
+    const ir = (i, suave = true) => { i = Math.max(0, Math.min(n - 1, i)); pista.scrollTo({ left: centroDe(tarjetas[i]) - pista.clientWidth / 2, behavior: suave ? "smooth" : "auto" }); };
+    const pintar = () => {
+      raf = 0;
+      const mitad = pista.scrollLeft + pista.clientWidth / 2;
+      let mejor = 0, dmin = 1e9;
+      tarjetas.forEach((t, i) => {
+        const d = (centroDe(t) - mitad) / t.offsetWidth; // -1 izquierda, 0 centro, 1 derecha
+        if (Math.abs(d) < dmin) { dmin = Math.abs(d); mejor = i; }
+        const k = Math.max(-1.2, Math.min(1.2, d));
+        t.style.transform = `rotate(${k * 7}deg) translateY(${Math.abs(k) * 22}px) scale(${1 - Math.abs(k) * 0.08})`;
+        t.style.opacity = String(1 - Math.min(1, Math.abs(k)) * 0.25);
+      });
+      actual = mejor; sessionStorage.setItem("menu-i", mejor);
+      cuenta.textContent = (mejor + 1) + "/" + n;
+      [...puntos.children].forEach((p, i) => p.classList.toggle("on", i === mejor));
+    };
+    pista.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(pintar); }, { passive: true });
+    const teclas = e => { if (e.key === "ArrowRight") ir(actual + 1); if (e.key === "ArrowLeft") ir(actual - 1); };
+    document.addEventListener("keydown", teclas);
+    C.limpiezas && C.limpiezas.push(() => document.removeEventListener("keydown", teclas));
+    requestAnimationFrame(() => { ir(guardado, false); pintar(); });
+    return h("section", { class: "mt" },
+      h("div", { class: "mt-cabeza" }, h("h2", null, "¿Qué te apetece hoy?"), cuenta),
+      h("div", { class: "mt-marco" },
+        h("button", { class: "mt-flecha izq", "aria-label": "Anterior", onclick: () => ir(actual - 1) }, "‹"),
+        pista,
+        h("button", { class: "mt-flecha der", "aria-label": "Siguiente", onclick: () => ir(actual + 1) }, "›")),
+      puntos,
+      h("p", { class: "mt-ayuda" }, "Desliza para ver más · toca para entrar"));
+  }
 
   // ---------- INICIO ----------
   C.ruta("", async v => {
@@ -42,20 +92,17 @@
       const k = C.hoy(d), m = (C.prog.dias[k] || {}).min || 0;
       dias.append(h("span", { class: (m >= 5 ? "si " : "") + (i === 0 ? "hoy" : ""), title: k + ": " + Math.floor(m) + " min" }, "LMXJVSD"[(d.getDay() + 6) % 7]));
     }
-    v.append(h("section", { class: "hero" },
-      h("div", null,
-        h("h1", null, saludo),
-        h("p", null, min >= meta ? "Ya has hecho tu media hora de hoy. Todo lo que sumes ahora es extra." : "Tu media hora de idiomas: repaso, palabras nuevas, verbos y un juego. Todo pensado para que se te quede."),
-        h("div", { style: { display: "flex", gap: "12px", marginTop: "18px", flexWrap: "wrap", alignItems: "center" } },
-          h("a", { class: "btn-grande", href: "#/sesion", style: { textDecoration: "none" } }, "▶ ", min >= meta ? "Seguir un rato más" : "Empezar mi media hora"),
-          pend ? h("a", { class: "btn", href: "#/repaso", style: { textDecoration: "none" } }, "🔁 ", pend, " repasos pendientes") : null,
-          C.PRUEBA ? h("a", { class: "btn", href: "#/opinar", style: { textDecoration: "none" } }, "💬 Dar mi opinión") : null)),
-      h("div", { class: "hero-card" }, ring,
-        h("div", null, h("h3", null, "🔥 " + C.racha() + (C.racha() === 1 ? " día seguido" : " días seguidos")),
-          h("p", { class: "muted", style: { margin: "4px 0 0", fontSize: "14px" } }, "Cuenta un día cuando estudias al menos 5 minutos."), dias))));
-    const nube = h("div", { class: "nube" });
-    C.SECCIONES.forEach((s, i) => nube.append(C.burbuja({ ...s, href: s.id, ct: s.desc, i })));
-    v.append(nube);
+    // Media hora: fija arriba, solo en el inicio
+    v.append(h("section", { class: "mh" },
+      h("div", { class: "mh-top" },
+        ring,
+        h("div", null, h("h1", null, saludo),
+          h("p", null, min >= meta ? "Media hora hecha. Lo que sumes es extra." : "Tu media hora: repaso, palabras, verbos y un juego."),
+          h("span", { class: "mh-racha" }, "🔥 ", C.racha(), C.racha() === 1 ? " día seguido" : " días seguidos"))),
+      h("a", { class: "btn-grande mh-boton", href: "#/sesion" }, "▶ ", min >= meta ? "Seguir un rato más" : "Empezar mi media hora"),
+      dias));
+    if (C.PRUEBA) v.append(h("a", { class: "mh-opinion", href: "#/opinar" }, "💬 Dar mi opinión"));
+    v.append(menuTarjetas(pend));
     // Frase y palabra del día (cambian cada día, iguales todo el día)
     try {
       const [cats, V] = await Promise.all([C.datos("frases"), C.vocab()]);

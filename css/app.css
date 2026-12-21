@@ -412,3 +412,45 @@ body::before{background:radial-gradient(1100px 480px at 90% -12%, color-mix(in s
 .pr-tarjeta[aria-pressed="true"] .pr-check{background:var(--coral)}
 .pr-opciones .lang-chip[aria-pressed="true"]{border-color:var(--coral);background:var(--coral)}
 @media (max-width:600px){.logo .nombre{display:none}.logo .simbolo{width:32px;height:32px}}
+
+/* ---------- Inicio: media hora fija arriba + menú de tarjetas ---------- */
+.mh{background:var(--surface);border-radius:28px;box-shadow:var(--shadow-lg);padding:16px 16px 14px;max-width:720px;margin:0 auto 10px}
+.mh-top{display:flex;gap:14px;align-items:center}
+.mh h1{font-size:clamp(22px,4vw,32px);font-weight:800;margin:0;line-height:1.1}
+.mh p{margin:3px 0 6px;color:var(--muted);font-size:14px;line-height:1.3}
+.mh .ring{width:96px;height:96px;flex:none}
+.mh .ring .num div{font-size:24px}
+.mh-boton{display:block;text-decoration:none;text-align:center;margin:12px 0 10px;padding:13px 18px}
+.mh-racha{display:inline-block;font:800 13px var(--font-display);background:var(--surface-2);padding:4px 10px;border-radius:999px}
+.mh .racha{display:flex;flex-wrap:nowrap;gap:4px;justify-content:space-between}
+.mh .racha span{flex:1;min-width:0;width:auto;height:22px;font-size:10px}
+.mh-opinion{display:block;width:max-content;margin:0 auto 4px;font:700 14px var(--font-body);color:var(--muted);text-decoration:none;padding:6px 12px}
+
+.mt{margin:6px auto 22px;max-width:900px}
+.mt-cabeza{display:flex;justify-content:space-between;align-items:baseline;padding:0 6px;max-width:720px;margin:0 auto}
+.mt-cabeza h2{font:800 22px var(--font-display);margin:0}
+.mt-cuenta{font:800 16px var(--font-display);color:var(--muted)}
+.mt-marco{position:relative}
+.mt-pista{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 0 40px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.mt-pista::-webkit-scrollbar{display:none}
+.mt-pista::before,.mt-pista::after{content:"";flex:0 0 calc(50% - min(37vw,150px))}
+.mt-tarjeta{flex:0 0 min(74vw,300px);margin:0 -4px;scroll-snap-align:center;aspect-ratio:3/3.9;border-radius:26px;background:var(--c);color:var(--ink);
+  text-decoration:none;display:flex;flex-direction:column;padding:20px 20px 0;position:relative;box-shadow:0 18px 34px -16px rgba(23,23,43,.45);
+  transform-origin:50% 120%;transition:transform .12s linear,opacity .12s linear;will-change:transform;overflow:hidden}
+.mt-tarjeta::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.38) 0 16px,rgba(255,255,255,.12) 16px 32px)}
+.mt-tag{font:600 13px var(--font-body);opacity:.85}
+.mt-nombre{font:800 clamp(26px,7vw,32px)/1.05 var(--font-display);margin-top:4px;text-wrap:balance}
+.mt-dibujo{flex:1;display:grid;place-items:center;margin:14px 0 10px;border-radius:18px;background:rgba(255,255,255,.16)}
+.mt-dibujo span{font-size:clamp(70px,22vw,96px);line-height:1;filter:drop-shadow(0 8px 10px rgba(0,0,0,.18))}
+.mt-pie{display:flex;justify-content:space-between;align-items:center;gap:10px;font:600 14px var(--font-body);padding:0 0 30px}
+.mt-entrar{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.25);display:grid;place-items:center;font:800 18px var(--font-display);flex:none}
+.mt-flecha{position:absolute;top:50%;transform:translateY(-60%);z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:var(--surface);box-shadow:var(--shadow-lg);
+  font:800 26px/1 var(--font-display);color:var(--fg);cursor:pointer}
+.mt-flecha.izq{left:8px}.mt-flecha.der{right:8px}
+.mt-puntos{display:flex;justify-content:center;gap:6px;margin-top:-6px;position:relative;z-index:1}
+.mt-puntos button{width:8px;height:8px;border-radius:9px;border:0;padding:0;background:var(--line);cursor:pointer;transition:width .2s,background .2s}
+.mt-puntos button.on{width:22px;background:var(--c)}
+.mt-ayuda{text-align:center;color:var(--muted);font-size:13px;margin:10px 0 0}
+@media (max-width:600px){.mt-flecha{display:none}.mh{border-radius:22px}.mh .ring{width:78px;height:78px}.mh .ring .num div{font-size:20px}.mt-pista{padding:18px 0 34px}}
+@media (prefers-reduced-motion:reduce){.mt-tarjeta{transition:none}}
