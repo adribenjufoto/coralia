@@ -384,7 +384,7 @@ const Cuatro = (() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const cv = h("canvas", { class: "confeti" }); document.body.append(cv);
     const W = cv.width = innerWidth, H = cv.height = innerHeight, x = cv.getContext("2d");
-    const cols = ["#FF5A3C", "#FFC233", "#17172B", "#1D5FE0", "#D61F69", "#11895A"];
+    const cols = ["#D21624", "#1664B0", "#EFE8DE", "#17172B", "#D21624", "#1664B0"];
     const ps = Array.from({ length: n }, () => ({ x: W / 2 + (Math.random() - .5) * 200, y: H * .45, vx: (Math.random() - .5) * 16, vy: -Math.random() * 16 - 6, r: Math.random() * 6 + 4, c: C.azar(cols), a: Math.random() * 6, va: (Math.random() - .5) * .4 }));
     let t = 0;
     (function frame() {

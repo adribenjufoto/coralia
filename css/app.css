@@ -389,11 +389,11 @@ canvas.confeti{position:fixed;inset:0;pointer-events:none;z-index:95}
 /* ---------- Marca Coralia (ver marca/index.html): coral, sol y tinta; Rubik + Noto Sans ----------
    Los colores de género (azul, rosa, verde, violeta) siguen siendo solo para el género. */
 :root{
-  --coral:#FF5A3C; --sol:#FFC233; --tinta:#17172B; --sym2:#17172B;
-  --bg:#FFFFFF; --bg-2:#FFF3EE; --surface:#FFFFFF; --surface-2:#FFF6F3; --fg:#17172B; --muted:#5B5B72; --line:#EDE6EA;
+  --coral:#D21624; --sol:#1664B0; --rojo:#D21624; --azul:#1664B0; --arena:#EFE8DE; --tinta:#17172B; --sym2:#17172B;
+  --bg:#F7F3ED; --bg-2:#EFE8DE; --surface:#FFFFFF; --surface-2:#F4EEE6; --fg:#17172B; --muted:#5E5A62; --line:#E4DCD0;
   --shadow:0 1px 2px rgba(23,23,43,.06),0 6px 22px rgba(23,23,43,.08);
   --shadow-lg:0 2px 6px rgba(23,23,43,.08),0 18px 48px rgba(23,23,43,.13);
-  --swiss:#FF5A3C; --s-sesion:#FF5A3C;
+  --swiss:#D21624; --s-sesion:#D21624;
   --font-display: Rubik, ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
   --font-body: "Noto Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
 }
@@ -406,7 +406,7 @@ body::before{background:radial-gradient(1100px 480px at 90% -12%, color-mix(in s
 .logo .simbolo{width:34px;height:34px;flex:none}
 .btn-grande{background:var(--coral);box-shadow:0 10px 26px color-mix(in srgb,var(--coral) 40%,transparent)}
 .btn-grande:hover{background:#F24A2C}
-.racha span.si{background:linear-gradient(135deg,var(--sol),var(--coral))}
+.racha span.si{background:var(--azul);color:#fff}
 :focus-visible{outline-color:color-mix(in srgb,var(--coral) 75%,transparent)}
 .pr-tarjeta[aria-pressed="true"]{border-color:var(--coral)}
 .pr-tarjeta[aria-pressed="true"] .pr-check{background:var(--coral)}
@@ -454,3 +454,11 @@ body::before{background:radial-gradient(1100px 480px at 90% -12%, color-mix(in s
 .mt-ayuda{text-align:center;color:var(--muted);font-size:13px;margin:10px 0 0}
 @media (max-width:600px){.mt-flecha{display:none}.mh{border-radius:22px}.mh .ring{width:78px;height:78px}.mh .ring .num div{font-size:20px}.mt-pista{padding:18px 0 34px}}
 @media (prefers-reduced-motion:reduce){.mt-tarjeta{transition:none}}
+
+/* Tarjetas en colores de marca: títulos en mayúsculas, como un muestrario */
+.mt-nombre{text-transform:uppercase;letter-spacing:-.01em}
+.mt-tarjeta.clara{box-shadow:0 18px 34px -16px rgba(23,23,43,.3),inset 0 0 0 1px rgba(23,23,43,.06)}
+.mt-tarjeta.clara::after{background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--rojo) 70%,transparent) 0 16px,color-mix(in srgb,var(--rojo) 25%,transparent) 16px 32px)}
+.mt-tarjeta.clara .mt-dibujo{background:rgba(255,255,255,.6)}
+.mt-tarjeta.clara .mt-entrar{background:var(--rojo);color:#fff}
+.mt-tarjeta.clara .mt-pie,.mt-tarjeta.clara .mt-tag{color:var(--tinta)}

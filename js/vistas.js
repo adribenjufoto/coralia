@@ -28,6 +28,8 @@
   };
 
   // ---------- MENÚ DE TARJETAS (inicio) ----------
+  // Colores de marca: azul Egeo, arena (letras en rojo) y rojo escarlata
+  const PALETA = [["var(--azul)", "#fff", ""], ["var(--arena)", "var(--rojo)", "clara"], ["var(--rojo)", "#fff", ""]];
   function menuTarjetas(pend) {
     const S = C.SECCIONES, n = S.length;
     const guardado = Math.min(n - 1, Math.max(0, Number(sessionStorage.getItem("menu-i")) || 0));
@@ -35,7 +37,8 @@
     const pista = h("div", { class: "mt-pista" });
     const tarjetas = S.map((sc, i) => {
       const pie = sc.id === "repaso" ? (pend ? pend + " por repasar hoy" : "Nada pendiente hoy") : sc.desc;
-      return h("a", { class: "mt-tarjeta", href: "#/" + sc.id, style: `--c:${sc.c};--ink:${sc.ink || "#fff"}`,
+      const col = PALETA[i % PALETA.length];
+      return h("a", { class: "mt-tarjeta " + col[2], href: "#/" + sc.id, style: `--c:${col[0]};--ink:${col[1]}`,
           onclick: e => { if (i !== actual) { e.preventDefault(); ir(i); } else sessionStorage.setItem("menu-i", i); } },
         h("span", { class: "mt-tag" }, sc.tag || ""),
         h("span", { class: "mt-nombre" }, sc.nombre),
@@ -43,7 +46,7 @@
         h("span", { class: "mt-pie" }, h("span", null, pie), h("span", { class: "mt-entrar", "aria-hidden": "true" }, "→")));
     });
     pista.append(...tarjetas);
-    const puntos = h("div", { class: "mt-puntos" }, S.map((sc, i) => h("button", { "aria-label": sc.nombre, style: `--c:${sc.c}`, onclick: () => ir(i) })));
+    const puntos = h("div", { class: "mt-puntos" }, S.map((sc, i) => h("button", { "aria-label": sc.nombre, style: `--c:${PALETA[i % PALETA.length][0] === "var(--arena)" ? "var(--rojo)" : PALETA[i % PALETA.length][0]}`, onclick: () => ir(i) })));
     let actual = guardado, raf = 0;
     const centroDe = t => t.offsetLeft + t.offsetWidth / 2;
     const ir = (i, suave = true) => { i = Math.max(0, Math.min(n - 1, i)); pista.scrollTo({ left: centroDe(tarjetas[i]) - pista.clientWidth / 2, behavior: suave ? "smooth" : "auto" }); };
@@ -84,7 +87,7 @@
     const saludo = hora < 13 ? "Buenos días" : hora < 20 ? "Buenas tardes" : "Buenas noches";
     const min = Math.floor(C.dia().min), meta = 30, pend = C.srs.pendientes().length;
     const pct = Math.min(1, min / meta), R = 52, L = 2 * Math.PI * R;
-    const ring = h("div", { class: "ring", html: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="${R}" fill="none" stroke="var(--surface-2)" stroke-width="12"/><circle cx="60" cy="60" r="${R}" fill="none" stroke="url(#gr)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${L}" stroke-dashoffset="${L * (1 - pct)}"/><defs><linearGradient id="gr"><stop offset="0" stop-color="#FFC233"/><stop offset="1" stop-color="#FF5A3C"/></linearGradient></defs></svg>` },
+    const ring = h("div", { class: "ring", html: `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="${R}" fill="none" stroke="var(--surface-2)" stroke-width="12"/><circle cx="60" cy="60" r="${R}" fill="none" stroke="url(#gr)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${L}" stroke-dashoffset="${L * (1 - pct)}"/><defs><linearGradient id="gr"><stop offset="0" stop-color="#1664B0"/><stop offset="1" stop-color="#D21624"/></linearGradient></defs></svg>` },
       h("div", { class: "num" }, h("div", null, min, h("small", null, "de " + meta + " min"))));
     const dias = h("div", { class: "racha", "aria-label": "Últimos 14 días" });
     for (let i = 13; i >= 0; i--) {
